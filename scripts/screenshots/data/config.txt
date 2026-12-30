@@ -1,0 +1,7 @@
+HOMEBREW_VERSION: 7.0.16
+ORIGIN: https://github.com/Homebrew/brew
+Branch: stable
+Core tap JSON: 29 Dec 11:31 UTC
+Core cask tap JSON: 29 Dec 11:31 UTC
+HOMEBREW_PREFIX: /opt/homebrew
+macOS: 27.1-arm64

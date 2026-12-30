@@ -1,0 +1,5 @@
+[
+  {"name": "acme/tools", "remote": "https://github.com/acme/homebrew-tools", "private": false, "installed": true, "trusted": false, "formula_names": ["acme/tools/rocket"], "cask_tokens": [], "command_files": []},
+  {"name": "charmbracelet/tap", "remote": "https://github.com/charmbracelet/homebrew-tap", "private": false, "installed": true, "trusted": true, "formula_names": ["charmbracelet/tap/crush", "charmbracelet/tap/freeze"], "cask_tokens": [], "command_files": []},
+  {"name": "lthiagol/tap", "remote": "https://github.com/lthiagol/homebrew-tap", "private": false, "installed": true, "trusted": true, "formula_names": ["lthiagol/tap/andre", "lthiagol/tap/frond", "lthiagol/tap/lazybrew"], "cask_tokens": [], "command_files": []}
+]

@@ -1,0 +1,9 @@
+==> Upgrading 1 outdated package:
+git-delta 0.24.1 -> 0.25.0
+==> Fetching git-delta
+==> Pouring git-delta--0.25.0.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/git-delta/0.25.0: 14 files, 7.4MB
+==> Running `brew cleanup git-delta`...
+Removing: /opt/homebrew/Cellar/git-delta/0.24.1... (14 files, 7.3MB)
+==> Upgraded 1 requested outdated package
+git-delta 0.24.1 -> 0.25.0

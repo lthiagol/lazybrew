@@ -1,0 +1,30 @@
+# Go build output
+/lazybrew
+/lazybrew-dev
+/bin/
+*.exe
+*.test
+*.out
+coverage.out
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+dist/
+debug.log
+
+# Frozen local archive — untracked by git, kept on this machine for history only.
+# Not a spec, not a plan, not an input to any decision.
+/master-plan/
+
+# Session tooling (subagents) — never commit
+.pi-subagents/
+
+# Legacy CI config from Codeberg (replaced by .github/workflows/)
+.woodpecker/
+# The current session's checklist, local only
+/PROGRESS.md

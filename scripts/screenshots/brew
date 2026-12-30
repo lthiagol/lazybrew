@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# A fake brew for the README screenshots: it prints data/ and changes nothing but
+# a marker in $SCREENSHOT_STATE, so the upgraded package leaves the lists.
+set -euo pipefail
+data=$SCREENSHOT_DATA upgraded=$SCREENSHOT_STATE/upgraded
+
+outdated() {
+  jq --slurpfile up <(cat "$upgraded" 2>/dev/null || true) '
+    {"git-delta":"0.25.0","neovim":"0.13.0","ripgrep":"16.0.0"} as $new
+    | {formulae: [.formulae[] | select(.outdated and (.name | IN($up[]) | not))
+        | {name, installed_versions: [.installed[0].version], current_version: $new[.name], pinned: false, pinned_version: null}],
+       casks: []}' "$data/installed.json"
+}
+
+case "$*" in
+  "info --json=v2 --installed")
+    jq --slurpfile up <(cat "$upgraded" 2>/dev/null || true) '
+      .formulae |= map(if .name | IN($up[]) then .outdated = false | .installed[0].version = .versions.stable else . end)' "$data/installed.json" ;;
+  outdated*) outdated ;;
+  tap) jq -r '.[].name' "$data/tap-info.json" ;;
+  "tap-info --json"*) cat "$data/tap-info.json" ;;
+  "trust --json=v1") cat "$data/trust.json" ;;
+  services*) cat "$data/services.json" ;;
+  config) cat "$data/config.txt" ;;
+  --version) echo "Homebrew 7.0.16" ;;
+  --repository) echo "$SCREENSHOT_STATE" ;;
+  doctor) echo "Your system is ready to brew." ;;
+  leaves) jq -r '.formulae[] | select(.installed[0].installed_on_request) | .name' "$data/installed.json" ;;
+  *git-delta) [[ $1 == upgrade ]] || exit 0
+    while IFS= read -r line; do echo "$line"; sleep 0.5; done < "$data/upgrade.txt"
+    echo '"git-delta"' > "$upgraded" ;;
+  missing | uses* | deps* | cleanup* | autoremove* | update | list*) ;;
+  *) echo "Error: the fake brew does not know: $*" >&2; exit 1 ;;
+esac

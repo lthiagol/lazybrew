@@ -1,0 +1,44 @@
+[
+  {
+    "name": "postgresql@17",
+    "service_name": "sh.brew.postgresql@17",
+    "running": true,
+    "loaded": true,
+    "schedulable": false,
+    "pid": 812,
+    "exit_code": null,
+    "user": "you",
+    "status": "started",
+    "file": "/opt/homebrew/opt/postgresql@17/sh.brew.postgresql@17.plist",
+    "registered": true,
+    "loaded_file": null
+  },
+  {
+    "name": "redis",
+    "service_name": "sh.brew.redis",
+    "running": true,
+    "loaded": true,
+    "schedulable": false,
+    "pid": 812,
+    "exit_code": null,
+    "user": "you",
+    "status": "started",
+    "file": "/opt/homebrew/opt/redis/sh.brew.redis.plist",
+    "registered": true,
+    "loaded_file": null
+  },
+  {
+    "name": "unbound",
+    "service_name": "sh.brew.unbound",
+    "running": false,
+    "loaded": false,
+    "schedulable": false,
+    "pid": null,
+    "exit_code": null,
+    "user": null,
+    "status": "none",
+    "file": "/opt/homebrew/opt/unbound/sh.brew.unbound.plist",
+    "registered": false,
+    "loaded_file": null
+  }
+]
